@@ -1,0 +1,6 @@
+# Notifications dans l'application et newsletter
+
+**Notifications** : cloche en haut de la barre (espace connecté et pages publiques). Chaque événement crée une notification : nouvelle candidature (regroupées par offre), changement de statut, offre compatible, entretien (proposition, réponse, lien, annulation, décision), nouveaux messages (regroupés par conversation). Le badge **s'incrémente** tant que rien n'est consulté, **se décrémente** quand on ouvre une notification ou une conversation, et « Tout marquer comme lu » remet le compteur à zéro. Page complète : `/notifications` (toutes / non lues, marquer non lue).
+Les notifications sont indépendantes des emails : elles s'ajoutent à eux et ne cassent jamais l'action principale (session séparée, erreurs absorbées).
+
+**Newsletter** : formulaire en bas de la page d'accueil. Double opt-in (email de confirmation), désinscription en un clic dans chaque email. Administration > Newsletter : abonnés, composition (message, période, nouvelles offres, « ils ont été retenus »), aperçu, envoi de test, envoi à tous les abonnés confirmés (tâche de fond, historique). « Ils ont été retenus » : chiffres **anonymes** ; le prénom et le poste n'apparaissent que si la personne l'a explicitement accepté dans son profil (désactivé par défaut).

@@ -1,0 +1,319 @@
+{
+ "Langages": {
+  "Python": [
+   "python3",
+   "py"
+  ],
+  "JavaScript": [
+   "js",
+   "ecmascript",
+   "es6"
+  ],
+  "TypeScript": [
+   "ts"
+  ],
+  "Java": [
+   "java 17",
+   "java 11",
+   "jee",
+   "j2ee"
+  ],
+  "C++": [
+   "cpp"
+  ],
+  "C#": [
+   "csharp",
+   "c sharp"
+  ],
+  "PHP": [
+   "php8"
+  ],
+  "Go": [
+   "golang"
+  ],
+  "Rust": [],
+  "Kotlin": [],
+  "Swift": [],
+  "SQL": [
+   "pl/sql",
+   "t-sql",
+   "mysql",
+   "sql server"
+  ],
+  "Bash": [
+   "shell",
+   "shell scripting",
+   "zsh"
+  ],
+  "R": [
+   "langage r"
+  ],
+  "Scala": [],
+  "Ruby": []
+ },
+ "Backend": {
+  "FastAPI": [
+   "fast api"
+  ],
+  "Django": [
+   "django rest framework",
+   "drf"
+  ],
+  "Flask": [],
+  "Spring Boot": [
+   "springboot",
+   "spring framework"
+  ],
+  "Node.js": [
+   "nodejs",
+   "node js"
+  ],
+  "Express": [
+   "express.js",
+   "expressjs"
+  ],
+  "NestJS": [
+   "nest.js"
+  ],
+  ".NET": [
+   "dotnet",
+   "asp.net",
+   ".net core"
+  ],
+  "Laravel": [],
+  "Symfony": [],
+  "REST": [
+   "api rest",
+   "apis rest",
+   "restful",
+   "api restful"
+  ],
+  "GraphQL": [],
+  "Microservices": [
+   "micro-services",
+   "microservice"
+  ]
+ },
+ "Frontend": {
+  "React": [
+   "react.js",
+   "reactjs",
+   "react js"
+  ],
+  "Next.js": [
+   "nextjs",
+   "next js"
+  ],
+  "Vue.js": [
+   "vue",
+   "vuejs",
+   "nuxt"
+  ],
+  "Angular": [
+   "angularjs"
+  ],
+  "HTML": [
+   "html5"
+  ],
+  "CSS": [
+   "css3",
+   "scss",
+   "sass"
+  ],
+  "Tailwind CSS": [
+   "tailwind",
+   "tailwindcss"
+  ],
+  "Redux": [],
+  "Flutter": [],
+  "React Native": []
+ },
+ "Données": {
+  "PostgreSQL": [
+   "postgres",
+   "postgresql",
+   "psql"
+  ],
+  "MongoDB": [
+   "mongo",
+   "mongo db"
+  ],
+  "Redis": [],
+  "Elasticsearch": [
+   "elastic search",
+   "elk"
+  ],
+  "Oracle": [
+   "oracle db"
+  ],
+  "Pandas": [],
+  "NumPy": [
+   "numpy"
+  ],
+  "Power BI": [
+   "powerbi"
+  ],
+  "Spark": [
+   "pyspark",
+   "apache spark"
+  ],
+  "Airflow": [
+   "apache airflow"
+  ],
+  "Kafka": [
+   "apache kafka"
+  ],
+  "ETL": [
+   "talend",
+   "data pipeline",
+   "pipelines de donnees"
+  ],
+  "Data warehouse": [
+   "datawarehouse",
+   "entrepot de donnees"
+  ],
+  "Tableau Software": [
+   "tableau desktop",
+   "tableau server"
+  ]
+ },
+ "IA et data science": {
+  "Machine Learning": [
+   "ml",
+   "apprentissage automatique",
+   "machine-learning"
+  ],
+  "Deep Learning": [
+   "apprentissage profond",
+   "reseaux de neurones"
+  ],
+  "NLP": [
+   "traitement du langage naturel",
+   "tal",
+   "natural language processing"
+  ],
+  "scikit-learn": [
+   "sklearn",
+   "scikit learn"
+  ],
+  "PyTorch": [
+   "torch"
+  ],
+  "TensorFlow": [
+   "keras"
+  ],
+  "spaCy": [
+   "spacy"
+  ],
+  "LLM": [
+   "llms",
+   "gpt",
+   "large language model",
+   "modeles de langage",
+   "ollama",
+   "langchain"
+  ],
+  "Computer Vision": [
+   "vision par ordinateur",
+   "opencv"
+  ],
+  "MLOps": [
+   "mlflow"
+  ]
+ },
+ "DevOps et cloud": {
+  "Docker": [
+   "docker compose",
+   "docker-compose",
+   "conteneurisation",
+   "dockerfile"
+  ],
+  "Kubernetes": [
+   "k8s",
+   "kubectl",
+   "helm"
+  ],
+  "CI/CD": [
+   "gitlab ci",
+   "github actions",
+   "jenkins",
+   "ci cd"
+  ],
+  "AWS": [
+   "amazon web services",
+   "ec2",
+   "s3"
+  ],
+  "Azure": [
+   "microsoft azure"
+  ],
+  "GCP": [
+   "google cloud",
+   "google cloud platform"
+  ],
+  "Terraform": [],
+  "Ansible": [],
+  "Linux": [
+   "ubuntu",
+   "debian"
+  ],
+  "Nginx": [],
+  "Prometheus": [
+   "grafana"
+  ]
+ },
+ "Outils et méthodes": {
+  "Git": [
+   "github",
+   "gitlab",
+   "gitflow",
+   "git flow"
+  ],
+  "Jira": [],
+  "Agile": [
+   "scrum",
+   "kanban",
+   "methodes agiles"
+  ],
+  "Tests unitaires": [
+   "pytest",
+   "junit",
+   "jest",
+   "tests automatises",
+   "unit tests"
+  ],
+  "Figma": [],
+  "UML": [
+   "merise"
+  ],
+  "Excel": [
+   "microsoft excel",
+   "vba"
+  ],
+  "SAP": [],
+  "Cybersécurité": [
+   "securite informatique",
+   "owasp",
+   "pentest"
+  ]
+ },
+ "Compétences transverses": {
+  "Gestion de projet": [
+   "project management",
+   "pilotage de projet",
+   "chef de projet"
+  ],
+  "Communication": [],
+  "Travail en équipe": [
+   "esprit d'equipe",
+   "teamwork"
+  ],
+  "Leadership": [
+   "management d'equipe",
+   "encadrement d'equipe"
+  ],
+  "Anglais technique": [
+   "technical english"
+  ]
+ }
+}

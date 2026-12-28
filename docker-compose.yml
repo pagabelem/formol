@@ -1,0 +1,78 @@
+# docker compose up --build   ->  front http://localhost:3000   API http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: formol
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-formol_dev}
+      POSTGRES_DB: formol
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U formol"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      mailer: { condition: service_started }
+    environment:
+      DATABASE_URL: postgresql+psycopg2://formol:${POSTGRES_PASSWORD:-formol_dev}@db:5432/formol
+      SECRET_KEY: ${SECRET_KEY:-change-me-en-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      UPLOAD_DIR: /data/uploads
+      SEED_DEMO: ${SEED_DEMO:-1}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-5-5}
+      OLLAMA_URL: http://ollama:11434
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      MAILER_URL: ${MAILER_URL-http://mailer:3001}
+      MAILER_KEY: ${MAILER_KEY:-dev-mailer-key}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+      JITSI_DOMAIN: ${JITSI_DOMAIN:-}
+      JITSI_APP_ID: ${JITSI_APP_ID:-}
+      JITSI_APP_SECRET: ${JITSI_APP_SECRET:-}
+      JITSI_JWT_SUB: ${JITSI_JWT_SUB:-meet.jitsi}
+      JITSI_JWT_AUD: ${JITSI_JWT_AUD:-}
+      JITSI_ROOM_PREFIX: ${JITSI_ROOM_PREFIX:-emploi}
+      JITSI_TOKEN_TTL_SECONDS: ${JITSI_TOKEN_TTL_SECONDS:-900}
+      INTERVIEW_EARLY_JOIN_MIN: ${INTERVIEW_EARLY_JOIN_MIN:-15}
+      INTERVIEW_END_MARGIN_MIN: ${INTERVIEW_END_MARGIN_MIN:-30}
+      INTERVIEW_MIN_NOTICE_HOURS: ${INTERVIEW_MIN_NOTICE_HOURS:-2}
+      INTERVIEW_REQUIRE_AVAILABILITY: ${INTERVIEW_REQUIRE_AVAILABILITY:-1}
+      CHAT_EMAIL_THROTTLE_MIN: ${CHAT_EMAIL_THROTTLE_MIN:-15}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-UTC}
+    volumes: [uploads:/data/uploads]
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/sante')"]
+      interval: 10s
+      retries: 30
+      start_period: 60s
+
+  # Envoi d'emails : Nodemailer + Gmail SMTP (smtp.gmail.com, port 587, STARTTLS)
+  mailer:
+    build: ./mailer
+    environment:
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      MAILER_KEY: ${MAILER_KEY:-dev-mailer-key}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Formol}
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+    depends_on: [backend]
+    ports: ["3000:3000"]
+
+  # Modèle local optionnel : docker compose --profile local-llm up   (puis LLM_PROVIDER=ollama)
+  ollama:
+    image: ollama/ollama
+    profiles: ["local-llm"]
+    volumes: [ollama:/root/.ollama]
+
+volumes: { pgdata: {}, uploads: {}, ollama: {} }

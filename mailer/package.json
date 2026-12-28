@@ -1,0 +1,9 @@
+{
+  "name": "formol-mailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Relais d'envoi d'emails : Nodemailer + Gmail SMTP (STARTTLS, port 587)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "nodemailer": "^6.9.16" }
+}
